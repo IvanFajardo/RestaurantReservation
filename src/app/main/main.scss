@@ -1,0 +1,73 @@
+.Main {
+  &__Landing {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 25rem;
+    flex-direction: column;
+    gap: 2rem;
+    background-color: #d7e3ff;
+    padding-top: 1.5rem;
+  }
+
+  &__Title {
+    font-size: 56px;
+  }
+
+  &__Subtitle {
+    font-size: 20px;
+    text-align: center;
+  }
+
+  &__Region {
+    margin: 3rem;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+
+    &Title {
+      font-size: 25px;
+      margin-bottom: 3rem;
+    }
+
+    &Content {
+      display: flex;
+      justify-content: space-around;
+      width: 100%;
+    }
+
+    &Tile {
+      border: 1px solid #ccc;
+      height: 10rem;
+      padding: 3rem;
+      font-size: 18px;
+      gap: 1rem;
+      display: flex;
+      flex-direction: column;
+
+      &__Title {
+        font-size: 20px;
+        font-weight: 500;
+        margin-bottom: 1rem;
+      }
+
+      &__Info {
+        display: flex;
+        align-items: center;
+        gap: 0.2rem;
+      }
+
+      &__Icon {
+        color: #005cbb;
+      }
+    }
+  }
+}
+
+@media (max-width: 1400px) {
+  .Main__RegionContent {
+    flex-direction: column;
+    gap: 2rem;
+  }
+}

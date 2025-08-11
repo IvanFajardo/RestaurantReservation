@@ -1,0 +1,19 @@
+<div class="Header">
+  <mat-toolbar class="Header__Toolbar">
+    <span class="Header__Title" (click)="toHome()">Kafè</span>
+
+    <div class="Header__Spacer"></div>
+    <div class="Header__Menu">
+      <button matButton="filled" [matMenuTriggerFor]="menu">Admin</button>
+      <mat-menu #menu="matMenu">
+        <button mat-menu-item (click)="openReservationList()">
+          View Reservations
+        </button>
+        <button mat-menu-item (click)="resetReservation()">
+          Reset Reservations
+        </button>
+      </mat-menu>
+    </div>
+  </mat-toolbar>
+</div>
+<ng-content></ng-content>

@@ -1,0 +1,12 @@
+.Header {
+  &__Toolbar {
+    background-color: #d7e3ff;
+  }
+  &__Spacer {
+    flex: 1 1 auto;
+  }
+
+  &__Title {
+    cursor: pointer;
+  }
+}

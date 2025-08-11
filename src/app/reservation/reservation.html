@@ -1,0 +1,117 @@
+<div class="Reservation">
+  <mat-stepper [linear]="true" #stepper>
+    <mat-step [stepControl]="reservationFormGroup">
+      <form [formGroup]="reservationFormGroup" class="Reservation__Form">
+        <ng-template matStepLabel>Reservation Details</ng-template>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Prefered Region</mat-label>
+          <mat-select formControlName="preferedRegion">
+            @for (region of details.regions; track region.name) {
+              <mat-option [value]="region.name">{{ region.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Date of your Reservation</mat-label>
+          <input
+            matInput
+            [matDatepicker]="datePicker"
+            [matDatepickerFilter]="dateFilter"
+            formControlName="reservationDate"
+          />
+          <mat-hint>MM/DD/YYYY</mat-hint>
+          <mat-datepicker-toggle
+            matIconSuffix
+            [for]="datePicker"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #datePicker></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Time of Reservation</mat-label>
+          <input
+            matInput
+            [matTimepicker]="timePicker"
+            formControlName="reservationTime"
+          />
+          <mat-timepicker-toggle matIconSuffix [for]="timePicker" />
+          <mat-timepicker [options]="timeOptions()" #timePicker />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Party Size</mat-label>
+          <input
+            matInput
+            type="number"
+            formControlName="partySize"
+            min="1"
+            [max]="region ? region.maxSize : null"
+          />
+          <mat-hint>Maximum Party Size: {{ region?.maxSize }}</mat-hint>
+        </mat-form-field>
+
+        <mat-checkbox formControlName="hasChildren"
+          >Children in party
+          @if (
+            getReservationControl("hasChildren").value &&
+            !region?.isChildrenAllowed
+          ) {
+            <span class="Reservation__Warning"
+              ><br />**Children are not allowed on this region</span
+            >
+          }
+        </mat-checkbox>
+
+        <mat-checkbox formControlName="hasSmoker"
+          >Someone smoking in party
+          @if (
+            getReservationControl("hasSmoker").value &&
+            !region?.isSmokingAllowed
+          ) {
+            <span class="Reservation__Warning"
+              ><br />**Smoking is not allowed on this region</span
+            >
+          }
+        </mat-checkbox>
+        <div>
+          <button
+            matButton="filled"
+            matStepperNext
+            [disabled]="reservationFormGroup.invalid"
+          >
+            Next
+          </button>
+        </div>
+      </form>
+    </mat-step>
+    <mat-step [stepControl]="detailsFormGroup" label="Fill out your details">
+      <form [formGroup]="detailsFormGroup" class="Reservation__Form">
+        <mat-form-field appearance="outline">
+          <mat-label>Name</mat-label>
+          <input matInput formControlName="name" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Phone Number</mat-label>
+          <input matInput type="text" formControlName="phone" />
+        </mat-form-field>
+        <div class="Reservation__Actions">
+          <button matButton="filled" matStepperPrevious>Back</button>
+
+          <button
+            matButton="filled"
+            (click)="submit()"
+            [disabled]="detailsFormGroup.invalid"
+          >
+            Submit Reservation
+          </button>
+        </div>
+      </form>
+    </mat-step>
+  </mat-stepper>
+</div>

@@ -1,0 +1,50 @@
+<div class="Main__Landing">
+  <div class="Main__Title">Kafè</div>
+  <div class="Main__Subtitle">
+    Best Andorran restaurant in Manhattan's Lower East Side
+  </div>
+  <button matButton="outlined" routerLink="/reservation">
+    Reserve a Table
+  </button>
+</div>
+
+<div class="Main__Region">
+  <span class="Main__RegionTitle">Our Regions</span>
+  <div class="Main__RegionContent">
+    @for (region of regionDetails; track region.name) {
+      <div class="Main__RegionTile">
+        <span class="Main__RegionTile__Title">{{ region?.name }}</span>
+        <div class="Main__RegionTile__Info">
+          <mat-icon
+            aria-hidden="false"
+            fontIcon="person"
+            class="Main__RegionTile__Icon"
+          ></mat-icon>
+          {{ region?.maxSize }} Person Capacity
+        </div>
+        <div class="Main__RegionTile__Info">
+          <mat-icon
+            aria-hidden="false"
+            fontIcon="child_care"
+            class="Main__RegionTile__Icon"
+          ></mat-icon>
+          {{
+            region.isChildrenAllowed
+              ? "Children are allowed"
+              : "Children are NOT allowed"
+          }}
+        </div>
+        <div class="Main__RegionTile__Info">
+          <mat-icon
+            aria-hidden="false"
+            [fontIcon]="
+              region.isSmokingAllowed ? 'smoking_rooms' : 'smoke_free'
+            "
+            class="Main__RegionTile__Icon"
+          ></mat-icon>
+          {{ region.isSmokingAllowed ? "Smoking Area" : "No Smoking" }}
+        </div>
+      </div>
+    }
+  </div>
+</div>
